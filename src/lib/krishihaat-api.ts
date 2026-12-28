@@ -1,5 +1,5 @@
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 export type CropApiRecord = {
   id: string;
@@ -85,14 +85,14 @@ export const isBatchApiRecord = (value: unknown): value is BatchApiRecord =>
 
 const getApiUrl = (path: string): URL => {
   if (!API_BASE_URL.trim()) {
-    throw new Error("NEXT_PUBLIC_API_BASE_URL cannot be empty.");
+    throw new Error("NEXT_PUBLIC_API_URL cannot be empty.");
   }
 
   try {
     const baseUrl = `${API_BASE_URL.replace(/\/+$/, "")}/`;
     return new URL(path.replace(/^\/+/, ""), baseUrl);
   } catch {
-    throw new Error("NEXT_PUBLIC_API_BASE_URL must be a valid absolute URL.");
+    throw new Error("NEXT_PUBLIC_API_URL must be a valid absolute URL.");
   }
 };
 
@@ -114,7 +114,7 @@ export async function fetchPublicList<T>(
     }
 
     throw new Error(
-      "Unable to reach the KrishiHaat API. Check that the backend is running and NEXT_PUBLIC_API_BASE_URL is correct.",
+      "Unable to reach the KrishiHaat API. Check that the backend is running and NEXT_PUBLIC_API_URL is correct.",
     );
   }
 
@@ -175,7 +175,7 @@ export async function fetchPublicItem<T>(
     }
 
     throw new Error(
-      "Unable to reach the KrishiHaat API. Check that the backend is running and NEXT_PUBLIC_API_BASE_URL is correct.",
+      "Unable to reach the KrishiHaat API. Check that the backend is running and NEXT_PUBLIC_API_URL is correct.",
     );
   }
 
